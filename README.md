@@ -41,7 +41,7 @@ You then can schedule trainings from your templates on specific days and see the
 As mentioned before everything works offline. Everything you've loaded is cached on the device. Creating, deleting and completing trainings also works offline and syncs once you're back online.
 
 
-## Architecture
+## Architecture from App to backend
 
 ```mermaid
 flowchart LR
@@ -164,3 +164,5 @@ The Gymetrics name and logo are not covered by the software license and may not 
 ## License
 
 This project is licensed under the Apache License 2.0.. See the [LICENSE](LICENSE) file for details.
+
+*The template for this README was created with the help of AI (Claude), the content and final edits are mine.*
