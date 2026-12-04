@@ -28,7 +28,7 @@ To achieve this, I use the tags below in every one of them to be transparent.
   <img alt="AI usage: AI assisted" src="https://img.shields.io/badge/AI%20usage-AI%20assisted-bf8700" />
   <img alt="AI usage: AI generated" src="https://img.shields.io/badge/AI%20usage-AI%20generated-fb8500" />
 </p>
-Due to different approaches to this project I used many different tags, because as I walked through the developement stages I increased my AI usage.
+Due to different approaches to this project I used many different tags, because as I walked through the development stages I increased my AI usage.
 
 <details>
 <summary><b>What does this mean?</b></summary>
@@ -49,7 +49,7 @@ Due to different approaches to this project I used many different tags, because 
 
 2. App.​
 * Android: download the latest APK from Releases. Needs Android 14 or newer.
-* iOS build it yourself:​ open iosApp/ in Xcode and run  ```./gradlew :androidApp:assembleDebug``` from there.​
+* iOS build it yourself:​ open iosApp/ in Xcode and build.
 * On first launch, enter your server URL, then register.
 
 ## Why I built this.
@@ -59,12 +59,12 @@ Mostly I've built it as an University Project to learn more about Hybrid Mobile 
 
 ## What it does
 
-Connect to your own server. On first launch you enter your server URL (via a registered Domain or just use a VPN). The app pings it and checks that the response really comes from a Gymetrics backend, not just that it returns a 200 (pretty much everything returns 200). For not that tech savy persons I also provide a ready made solution under "app.gymetrics.at", which defeats the purpose a little bit, but is handy to just try the app.
+Connect to your own server. On first launch you enter your server URL (via a registered Domain or just use a VPN). The app pings it and checks that the response really comes from a Gymetrics backend, not just that it returns a 200 (pretty much everything returns 200). For not that tech-savvy persons I also provide a ready made solution under "app.gymetrics.at", which defeats the purpose a little bit, but is handy to just try the app.
 Then you can log in (or register an account). Access and refresh tokens are stored in the platform's secure storage, and expired tokens are refreshed automatically.
 Templates. Then you can Build workout templates (even with AI if you've configured it that way) with exercises, target reps and weights.
 For helping with generating templates with AI you can add personal information about yourself in the personal settings and pick your gym. The backend then runs an LLM loop and calls a local LLM (via Ollama) to build a plan based on your recent trainings, your biometric Data and the machines your gym actually has.
 You then can schedule trainings from your templates on specific days and see them in a month view.
-As mentioned before everything works offline. Everything you've loaded is cached on the device. Creating, deleting and completing trainings also works offline and syncs once you're back online.
+As mentioned before previously cached data remains available offline, and selected training actions sync when you’re back online.
 
 
 ## Architecture from App to backend
@@ -145,7 +145,7 @@ Of course, I also used AI to help me code, but I decided to conduct a small expe
 
 ### AI implementation
 
-For AI generative content I focused on a distinct strategy. AI generation runs in the background (on my deployed version it's a seperate Ollama docker). Small local models are slow (especially on old hardware), and the app uses a 10 second request timeout. So the backend answers right away with a template marked as generating and does the actual work in the background. The app checks every 3 seconds until it's done, and you can leave the screen in the meantime.
+For AI generative content I focused on a distinct strategy. AI generation runs in the background (on my deployed version it's a separate Ollama docker). Small local models are slow (especially on old hardware), and the app uses a 10 second request timeout. So the backend answers right away with a template marked as generating and does the actual work in the background. The app checks every 3 seconds until it's done, and you can leave the screen in the meantime.
 
 
 ## Tech stack
@@ -168,8 +168,8 @@ For AI generative content I focused on a distinct strategy. AI generation runs i
 
 If I would build this application again I would do some things differently:
 * Every repository has its own version of "load from cache, fetch, write back". I'd pull that into one generic helper and distinguish between different actions it has to take
-* I would'nt choose to do the same UI components for android and iOS beacause it just feels a little bit sluggish and off on the iOS version.
-* Next time I would use a mirrored variant of the online database (didn't went as planned because I used a no-Sql database in the backend, next time maybe a relational database :) )
+* I wouldn't choose to do the same UI components for android and iOS beacause it just feels a little bit sluggish and off on the iOS version.
+* Next time I would use a mirrored variant of the online database (didn't go as planned because I used a no-Sql database in the backend, next time maybe a relational database :) )
 * I also would add tests in the CI/CD Pipeline to validate every function.
 * Adding one place of ground truth in the future (jumped a little bit to much from note tool to note tool in this project, which ended up in very confusing docs)
 
@@ -189,6 +189,6 @@ The Gymetrics name and logo are not covered by the software license and may not 
 
 ## License
 
-This project is licensed under the Apache License 2.0.. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
 
 *The template for this README was created with the help of AI (Claude), the content and final edits are mine.*
